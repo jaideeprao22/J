@@ -1,85 +1,86 @@
-import { lines, topics } from './pico-lines.js';
-import { narrate } from './pico-voice.js';
-import { animatePico } from './pico-motion.js';
+import { clips, followUps, topics } from './assistant-lines.js';
+import { narrate } from './assistant-voice.js';
+import { animateAssistant } from './assistant-motion.js';
 
 const guide = document.createElement('aside');
-guide.className = 'pico';
-guide.setAttribute('aria-label', 'Pico, Dr. Rao’s medical robot and site guide');
+guide.className = 'assistant';
+guide.setAttribute('aria-label', 'Assistant, Dr. Rao’s medical robot and site guide');
 guide.innerHTML = `
-  <button type="button" class="pico-figure" aria-label="Open Pico’s guided tour" aria-haspopup="dialog">
+  <button type="button" class="assistant-figure" aria-label="Open the guided tour" aria-haspopup="dialog">
     <canvas aria-hidden="true" hidden></canvas>
     <img alt="" hidden>
-    <span class="pico-mouth" aria-hidden="true"></span>
+    <span class="assistant-mouth" aria-hidden="true"></span>
   </button>
-  <div class="pico-bubble">
-    <div class="pico-bar">
-      <strong>Pico</strong>
-      <span class="pico-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <button type="button" class="pico-audio">
+  <div class="assistant-bubble">
+    <div class="assistant-bar">
+      <strong>Assistant</strong>
+      <span class="assistant-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <button type="button" class="assistant-audio">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
-        <span>Hear Pico</span>
+        <span>Listen</span>
       </button>
-      <button type="button" class="pico-pause">
+      <button type="button" class="assistant-pause">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/><path d="M6 4l13 8-13 8z"/></svg>
       </button>
     </div>
-    <p class="pico-caption"></p>
-    <p class="pico-notice" role="status" hidden></p>
-    <button type="button" class="pico-explore" aria-haspopup="dialog">
+    <p class="assistant-caption"></p>
+    <p class="assistant-notice" role="status" hidden></p>
+    <button type="button" class="assistant-explore" aria-haspopup="dialog">
       Choose a topic <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
     </button>
   </div>`;
 
 const dialog = document.createElement('dialog');
-dialog.className = 'pico-dialog';
-dialog.setAttribute('aria-label', 'Explore Dr. Rao’s work with Pico');
+dialog.className = 'assistant-dialog';
+dialog.setAttribute('aria-label', 'Explore Dr. Rao’s work with the assistant');
 dialog.innerHTML = `
-  <div class="pico-heading">
+  <div class="assistant-heading">
     <span>Medical robot · Site guide</span>
-    <button type="button" aria-label="Close Pico’s tour" autofocus>
+    <button type="button" aria-label="Close the guided tour" autofocus>
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg>
     </button>
   </div>
-  <div class="pico-stage"></div>
-  <div class="pico-topics" role="group" aria-label="Choose a topic"></div>
-  <a class="pico-destination" hidden></a>`;
+  <div class="assistant-stage"></div>
+  <div class="assistant-topics" role="group" aria-label="Choose a topic"></div>
+  <a class="assistant-destination" hidden></a>`;
 document.body.append(dialog);
 
-const figure = guide.querySelector('.pico-figure');
-const caption = guide.querySelector('.pico-caption');
-const soundButton = guide.querySelector('.pico-audio');
-const pauseButton = guide.querySelector('.pico-pause');
-const notice = guide.querySelector('.pico-notice');
-const destination = dialog.querySelector('.pico-destination');
+const figure = guide.querySelector('.assistant-figure');
+const caption = guide.querySelector('.assistant-caption');
+const soundButton = guide.querySelector('.assistant-audio');
+const pauseButton = guide.querySelector('.assistant-pause');
+const notice = guide.querySelector('.assistant-notice');
+const destination = dialog.querySelector('.assistant-destination');
 const menu = document.querySelector('.nav-mobile');
-const motion = animatePico(figure, () => play(currentText));
+const motion = animateAssistant(figure, () => play(currentKey));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const seen = new Set();
 const inView = new Set();
 // Only a fresh visit should reposition the page. Back and Forward restore
 // the reader's own position, even if the URL still carries a chapter ID.
 const fragment = document.getElementById(location.hash.slice(1));
-const deepLink = fragment?.matches('.section[data-pico], .zen-group')
+const deepLink = fragment?.matches('.section[data-assistant], .zen-group')
   && performance.getEntriesByType('navigation')[0]?.type === 'navigate';
-let current, currentText, cancel, activeWord, nextLine, startTimer, opener;
+let current, currentKey, cancel, activeWord, nextLine, startTimer, opener;
 let voice = false, paused = false, ready = false;
 try {
-  voice = localStorage.getItem('pico-voice') === 'on';
-  paused = sessionStorage.getItem('pico-paused') === 'yes';
+  voice = localStorage.getItem('assistant-voice') === 'on';
+  paused = sessionStorage.getItem('assistant-paused') === 'yes';
 } catch { /* Storage may be disabled. Controls still work for this page. */ }
 
 function controls() {
   guide.classList.toggle('is-paused', paused);
   if (dialog.open) caption.setAttribute('aria-live', voice ? 'off' : 'polite');
-  pauseButton.title = paused ? 'Resume Pico' : 'Pause Pico';
+  pauseButton.title = paused ? 'Resume the assistant' : 'Pause the assistant';
   pauseButton.setAttribute('aria-label', pauseButton.title);
-  soundButton.querySelector('span').textContent = voice ? 'Mute' : 'Hear Pico';
+  soundButton.querySelector('span').textContent = voice ? 'Mute' : 'Listen';
   soundButton.setAttribute('aria-pressed', String(voice));
-  soundButton.title = voice ? 'Mute automatic narration' : 'Enable automatic narration';
+  soundButton.title = voice ? 'Mute automatic narration' : 'Listen to the guided tour';
 }
 
-function display(text) {
-  currentText = text;
+function display(key) {
+  currentKey = key;
+  const { text } = clips[key];
   caption.replaceChildren();
   for (const word of text.split(' ')) {
     if (caption.childElementCount) caption.append(' ');
@@ -91,7 +92,7 @@ function display(text) {
 
 function rest() {
   guide.classList.remove('is-talking');
-  activeWord?.classList.remove('pico-word');
+  activeWord?.classList.remove('assistant-word');
   motion.rest();
 }
 
@@ -108,30 +109,30 @@ function canPlay() {
     && (dialog.open || inView.has(current));
 }
 
-function play(text) {
+function play(key) {
   stop();
-  if (text !== currentText) display(text);
+  if (key !== currentKey) display(key);
   if (paused || !canPlay() || (reduced.matches && !voice)) return;
-  cancel = narrate(text, voice, {
-    word(index, duration) {
+  cancel = narrate(key, clips[key], voice, {
+    mouth: motion.mouth,
+    word(index) {
       guide.classList.add('is-talking');
-      motion.word(duration);
       if (reduced.matches) return;
-      activeWord?.classList.remove('pico-word');
+      activeWord?.classList.remove('assistant-word');
       activeWord = caption.children[index];
-      activeWord?.classList.add('pico-word');
+      activeWord?.classList.add('assistant-word');
     },
     finish() {
       rest();
-      if (!dialog.open && text === lines[current.dataset.cue][1]) {
-        nextLine = setTimeout(() => display(lines[current.dataset.cue][0]), 5200);
+      if (!dialog.open && key === followUps[current.dataset.cue]) {
+        nextLine = setTimeout(() => display(current.dataset.cue), 5200);
       }
     },
     unavailable(reason) {
       voice = false;
       controls();
-      if (reason !== 'not-allowed') {
-        notice.textContent = 'No voice available. Captions are on.';
+      if (reason !== 'NotAllowedError') {
+        notice.textContent = 'Audio unavailable. Captions are on.';
         notice.hidden = false;
       }
     }
@@ -141,8 +142,8 @@ function play(text) {
 function playSection() {
   if (!current || !canPlay() || paused || dialog.open || seen.has(current)) return;
   seen.add(current);
-  const [text, extra] = lines[current.dataset.cue];
-  play(text);
+  const extra = followUps[current.dataset.cue];
+  play(current.dataset.cue);
   if (extra && !reduced.matches) {
     nextLine = setTimeout(() => {
       if (canPlay() && !dialog.open && !guide.matches(':focus-within, :hover')) play(extra);
@@ -156,7 +157,7 @@ function sync() {
     stop();
     current = inView.values().next().value;
     current.append(guide);
-    display(lines[current.dataset.cue][0]);
+    display(current.dataset.cue);
     notice.hidden = true;
     if (!reduced.matches) {
       guide.animate([{ opacity: .3, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320 });
@@ -174,28 +175,28 @@ function sync() {
 function setPaused(value) {
   paused = value;
   seen.add(current);
-  try { sessionStorage.setItem('pico-paused', paused ? 'yes' : 'no'); } catch {}
+  try { sessionStorage.setItem('assistant-paused', paused ? 'yes' : 'no'); } catch {}
   controls();
   motion.show(canPlay(), paused, dialog.open);
   if (paused) stop();
-  else play(currentText);
+  else play(currentKey);
 }
 
 pauseButton.addEventListener('click', () => setPaused(!paused));
 soundButton.addEventListener('click', () => {
   voice = !voice;
-  try { localStorage.setItem('pico-voice', voice ? 'on' : 'off'); } catch {}
+  try { localStorage.setItem('assistant-voice', voice ? 'on' : 'off'); } catch {}
   notice.hidden = true;
   controls();
   // Enabling sound after the idle aside should still start with the welcome.
-  if (voice && !dialog.open) display(lines[current.dataset.cue][0]);
+  if (voice && !dialog.open) display(current.dataset.cue);
   seen.add(current);
   if (voice && paused) setPaused(false);
-  else if (voice) play(currentText);
+  else if (voice) play(currentKey);
   else stop();
 });
 
-const topicButtons = topics.map(([label, text, action, link]) => {
+const topicButtons = topics.map(([label, key, action, link]) => {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = label;
@@ -205,9 +206,9 @@ const topicButtons = topics.map(([label, text, action, link]) => {
     destination.href = link;
     destination.hidden = false;
     motion.faceFront();
-    play(text);
+    play(key);
   });
-  dialog.querySelector('.pico-topics').append(button);
+  dialog.querySelector('.assistant-topics').append(button);
   return button;
 });
 
@@ -218,18 +219,18 @@ function openTour(e) {
   stop();
   topicButtons.forEach(item => item.setAttribute('aria-pressed', 'false'));
   destination.hidden = true;
-  dialog.querySelector('.pico-stage').append(guide);
-  figure.setAttribute('aria-label', figure.classList.contains('pico-still') ? 'Replay Pico’s line'
-    : 'Replay Pico’s line. Use left and right arrows to turn the robot.');
+  dialog.querySelector('.assistant-stage').append(guide);
+  figure.setAttribute('aria-label', figure.classList.contains('assistant-still') ? 'Replay the assistant’s line'
+    : 'Replay the assistant’s line. Use left and right arrows to turn the robot.');
   figure.removeAttribute('aria-haspopup');
   caption.setAttribute('aria-live', voice ? 'off' : 'polite');
   dialog.showModal();
   motion.show(true, paused, true);
-  play('I’m Pico, your guide. Choose a topic and I’ll show you where to find it.');
+  play('tour');
 }
 figure.addEventListener('click', openTour);
-guide.querySelector('.pico-explore').addEventListener('click', openTour);
-dialog.querySelector('.pico-heading button').addEventListener('click', () => dialog.close());
+guide.querySelector('.assistant-explore').addEventListener('click', openTour);
+dialog.querySelector('.assistant-heading button').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => {
   if (e.target !== dialog) return;
   const box = dialog.getBoundingClientRect();
@@ -239,10 +240,10 @@ destination.addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
   stop();
   current.append(guide);
-  figure.setAttribute('aria-label', 'Open Pico’s guided tour');
+  figure.setAttribute('aria-label', 'Open the guided tour');
   figure.setAttribute('aria-haspopup', 'dialog');
   caption.removeAttribute('aria-live');
-  display(lines[current.dataset.cue][0]);
+  display(current.dataset.cue);
   sync();
   opener?.focus({ preventScroll: true });
 });
@@ -257,10 +258,10 @@ const observer = new IntersectionObserver(entries => {
   sync();
 }, { rootMargin: '-76px 0px 0px 0px', threshold: [.45] });
 
-for (const section of document.querySelectorAll('[data-pico]')) {
-  const stop = section.querySelector('.pico-stop') || document.createElement('div');
-  stop.className = 'pico-stop';
-  stop.dataset.cue = section.dataset.pico;
+for (const section of document.querySelectorAll('[data-assistant]')) {
+  const stop = section.querySelector('.assistant-stop') || document.createElement('div');
+  stop.className = 'assistant-stop';
+  stop.dataset.cue = section.dataset.assistant;
   if (!stop.isConnected) section.prepend(stop);
   observer.observe(stop);
 }

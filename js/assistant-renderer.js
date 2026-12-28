@@ -1,4 +1,4 @@
-// Pico is built from rounded shells, articulated limbs and spline tubing. Units are local to the
+// Assistant is built from rounded shells, articulated limbs and spline tubing. Units are local to the
 // robot, with its face pointing along +Z. No model, textures or 3D library.
 const vertex = `
   attribute vec3 position, normal;
@@ -106,7 +106,7 @@ const fragment = `
       col+=vec3(.17,.131,.059)*smoothstep(.43,.97,-n.y);
       col+=vec3(.144,.122,.094)*band(r.x+.49,.095,.075)*band(r.y-.32,.49,.082);
       if(material==1) col*=1.-.58*smoothstep(.26,1.,local.y);
-      // Inlaid initials are only visible when the visitor turns Pico around.
+      // Inlaid initials are only visible when the visitor turns Assistant around.
       if (material==9 && local.z<-.83) {
         vec2 p = vec2(-local.x, .763*local.y);
         float j = segment(p,vec2(-.054,.132),vec2(-.054,-.043));
@@ -269,7 +269,7 @@ function shapes(gl) {
   return list;
 }
 
-export function createPico(canvas) {
+export function createAssistant(canvas) {
   const gl = canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
   if (!gl) return null;
   const program = gl.createProgram();

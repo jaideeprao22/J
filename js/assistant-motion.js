@@ -1,13 +1,14 @@
 // Only one canvas is ever mounted. It follows the guide between chapters
 // and into the close-up view. The animation loop stops while off screen.
-export function animatePico(button, replay) {
+export function animateAssistant(button, replay) {
   const canvas = button.querySelector('canvas');
   const poster = button.querySelector('img');
+  const mouth = button.querySelector('.assistant-mouth');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = x => Math.max(-1, Math.min(x, 1));
   const { sin, cos, PI } = Math;
   let renderer, loading = false, visible = false, paused = false, expanded = false;
-  let frame = 0, last = 0, greeting = 0, gesture = 0, blinkAt = 2300, wordAt = -1000, duration = 0;
+  let frame = 0, last = 0, greeting = 0, gesture = 0, blinkAt = 2300, talking = false, opening = 0, jaw = 0;
   let x = 0, y = 0, aimX = 0, aimY = 0, away = 0, turn = 0, targetTurn = 0, drag;
   let size = 0, slowFrames = 0, economical = false;
 
@@ -25,12 +26,10 @@ export function animatePico(button, replay) {
     if (still) turn = targetTurn;
     const age = now - greeting;
     const hello = Math.min(1, Math.max(0, 1 - (age - 1550) / 800));
-    const elapsed = now - wordAt;
-    const phase = elapsed / Math.max(1, duration);
-    // Taper the jaw at word boundaries and open again for longer words.
-    const talk = !still && phase < 1 && phase >= 0
-      ? Math.pow(sin(PI * phase), .7) * (.57 + .39 * sin(elapsed * .036)) : 0;
-    gesture += ((phase < 1 ? .22 + .18 * sin(time * 3) : .06) - gesture) * ease;
+    // Smooth the measured jaw poses, including the silences between words.
+    jaw += (opening - jaw) * (1 - Math.exp(-delta * 38));
+    const talk = still ? 0 : jaw;
+    gesture += ((talking ? .22 + .18 * sin(time * 3) : .06) - gesture) * ease;
     renderer.draw({
       time, turn,
       yaw: still ? .26 : .19 + .139 * sin(time * 1.19) + x * .56,
@@ -47,7 +46,7 @@ export function animatePico(button, replay) {
 
   function loop(now) {
     frame = requestAnimationFrame(loop);
-    const busy = now < wordAt + duration || now < greeting + 2400 || expanded || now < away;
+    const busy = talking || now < greeting + 2400 || expanded || now < away;
     const interval = economical ? (busy ? 56 : 112) : (busy ? 33 : 66);
     if (now - last < interval) return;
     // If frames are consistently late, ease the load without changing
@@ -73,19 +72,19 @@ export function animatePico(button, replay) {
     renderer = null;
     cancelAnimationFrame(frame);
     canvas.hidden = true;
-    poster.src = new URL('../images/pico.webp', import.meta.url);
+    poster.src = new URL('../images/assistant.webp', import.meta.url);
     poster.hidden = false;
-    button.classList.add('pico-still');
+    button.classList.add('assistant-still');
   }
 
   async function load() {
     if (loading || renderer) return;
     loading = true;
     try {
-      const { createPico } = await import('./pico-renderer.js');
-      renderer = createPico(canvas);
+      const { createAssistant } = await import('./assistant-renderer.js');
+      renderer = createAssistant(canvas);
       if (!renderer) return fallback();
-      button.classList.remove('pico-still');
+      button.classList.remove('assistant-still');
       renderer.resize(button.clientWidth, economical);
       update();
     } catch {
@@ -154,14 +153,19 @@ export function animatePico(button, replay) {
         turn = targetTurn = 0;
         drag = null;
       }
-      if (active && !renderer && !button.classList.contains('pico-still')) load();
+      if (active && !renderer && !button.classList.contains('assistant-still')) load();
       update();
     },
-    word(ms) {
-      wordAt = performance.now();
-      duration = ms;
+    mouth(value) {
+      talking = true;
+      opening = value;
+      if (!renderer && !reduced.matches) mouth.style.backgroundPositionX = Math.round(value * 4) * 25 + '%';
     },
-    rest() { duration = 0; },
+    rest() {
+      talking = false;
+      opening = jaw = 0;
+      mouth.style.backgroundPositionX = '0%';
+    },
     faceFront() {
       targetTurn = Math.round(turn / (PI * 2)) * PI * 2;
       greeting = performance.now();
