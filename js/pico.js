@@ -56,6 +56,11 @@ const motion = animatePico(figure, () => play(currentText));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const seen = new Set();
 const inView = new Set();
+// Only a fresh visit should reposition the page. Back and Forward restore
+// the reader's own position, even if the URL still carries a chapter ID.
+const fragment = document.getElementById(location.hash.slice(1));
+const deepLink = fragment?.matches('.section[data-pico], .zen-group')
+  && performance.getEntriesByType('navigation')[0]?.type === 'navigate';
 let current, currentText, cancel, activeWord, nextLine, startTimer, opener;
 let voice = false, paused = false, ready = false;
 try {
@@ -146,6 +151,7 @@ function playSection() {
 }
 
 function sync() {
+  if (deepLink && !ready) return;
   if (!dialog.open && inView.size && !inView.has(current)) {
     stop();
     current = inView.values().next().value;
@@ -261,6 +267,15 @@ for (const section of document.querySelectorAll('[data-pico]')) {
 
 controls();
 function begin() {
+  if (deepLink && location.hash.slice(1) === fragment.id) {
+    // Avoid narrating the header or intermediate stops while the browser
+    // is still scrolling to a distant anchor such as the Zenodo collection.
+    fragment.scrollIntoView({ block: 'start', behavior: 'instant' });
+    for (const stop of inView) {
+      const box = stop.getBoundingClientRect();
+      if (box.bottom < 76 || box.top > innerHeight) inView.delete(stop);
+    }
+  }
   ready = true;
   sync();
 }

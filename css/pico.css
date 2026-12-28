@@ -318,5 +318,6 @@ html:has(.pico-dialog[open]) { overflow: hidden; }
   .pico-dialog .pico-meter { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .is-talking .pico-meter i { animation: none; }
 }
