@@ -462,12 +462,14 @@ ul, ol { list-style: none; }
   background: rgba(5, 6, 10, 0.95);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
-  z-index: 101;
+  z-index: 99; /* Keep the navigation's close button reachable. */
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   flex-direction: column;
-  gap: 2rem;
+  gap: clamp(.65rem, 3vh, 2rem);
+  padding: var(--nav-h) 0 1rem;
+  overflow-y: auto;
   opacity: 0;
   visibility: hidden;
   transition: all 0.4s var(--ease-out-quart);

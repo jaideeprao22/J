@@ -1,0 +1,322 @@
+/* Pico occupies the space above the portrait and the gaps between sections.
+   The guide is never fixed over the visitor's reading area. */
+.pico-stop, .pico-dialog {
+  --champagne: #f3d698;
+  --mint: #73ebdc;
+  --edge: #d8b36c42;
+  --stage-size: 10.6rem;
+}
+.pico-stop {
+  width: min(34rem, 100% - 2.25rem);
+  margin: 0 auto;
+  height: var(--stage-size);
+  display: grid;
+  align-items: center;
+  z-index: 3;
+}
+.hero-grid:has(.pico-stop) {
+  --intro-size: clamp(10rem, 14.8vw, 12.65rem);
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+}
+.hero-grid > .pico-stop {
+  --stage-size: var(--intro-size);
+  grid-area: 1 / 2;
+  width: 100%;
+  align-self: start;
+  margin-top: -2.75rem;
+}
+.hero-grid > .pico-stop ~ .hero-portrait {
+  grid-area: 1 / 2;
+  align-self: start;
+  margin-top: calc(var(--intro-size) - 1.95rem);
+}
+.hero-grid > .pico-stop + div { grid-area: 1 / 1; }
+
+:is(.app-hero, .pause-hero, .page-header)[data-pico] {
+  padding-top: calc(var(--nav-h) + 12.4rem);
+}
+:is(.app-hero, .pause-hero, .page-header) > .pico-stop,
+.section > .pico-stop {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--nav-h) + .55rem);
+  transform: translateX(-50%);
+}
+.section > .pico-stop { top: 0; transform: translate(-50%,-50%); }
+.section[data-pico] { scroll-margin-top: calc(var(--nav-h) + 6.1rem); }
+
+.pico {
+  width: 100%;
+  display: grid;
+  grid-template-columns: min(37%, var(--stage-size)) minmax(0,1fr);
+  align-items: center;
+  gap: .45rem;
+  text-align: left;
+  font: 500 .97rem/1.48 var(--font-body);
+  letter-spacing: -.012em;
+  color: var(--text-1);
+}
+.pico [hidden], .pico-dialog [hidden] { display: none; }
+.pico button, .pico-dialog button { -webkit-tap-highlight-color: transparent; }
+.pico button:focus-visible, .pico-dialog :focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+.pico-figure {
+  --portrait-y: -4%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  cursor: zoom-in;
+  isolation: isolate;
+  border-radius: 36%;
+  touch-action: manipulation;
+}
+.pico-figure::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  background: radial-gradient(ellipse at 55% 48%, #47e6e327, #3949971a 43%, transparent 70%);
+  pointer-events: none;
+}
+.pico-figure::after {
+  content: "";
+  position: absolute;
+  bottom: 3.25%;
+  left: 25%;
+  width: 50%;
+  height: 6.8%;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid #87f7ec66;
+  background: radial-gradient(closest-side, #73ffe749, transparent);
+  box-shadow: 0 0 0 4px #5fe6ff09, 0 0 18px #6affde26;
+  transition: opacity .45s, transform .45s;
+}
+.pico-figure:hover::after { transform: scale(1.14); }
+.pico-figure canvas, .pico-figure img {
+  position: absolute;
+  top: var(--portrait-y);
+  left: -2%;
+  width: 104%;
+  height: 104%;
+  max-width: none;
+  pointer-events: none;
+}
+/* A strip of five jaw positions from the same model keeps speech visible
+   without WebGL. Its bounds match the mouth in the 550px fallback render. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-talking .pico-still .pico-mouth {
+    position: absolute;
+    pointer-events: none;
+    left: 50%;
+    top: calc(var(--portrait-y) + 45%);
+    width: 16.64%;
+    height: 10.4%;
+    background: url('../images/pico-mouth.webp') 0 0 / 500% 100% no-repeat;
+    mask-image: radial-gradient(ellipse 64% 64%, black 72%, transparent 100%);
+    animation: pico-mouth .46s step-end infinite;
+  }
+}
+@keyframes pico-mouth {
+  0%, 93% { background-position-x: 0; }
+  13%, 72% { background-position-x: 50%; }
+  27% { background-position-x: 100%; }
+  42%, 84% { background-position-x: 25%; }
+  57% { background-position-x: 75%; }
+}
+.pico-bubble {
+  position: relative;
+  border-radius: 1.35rem 1.35rem 1.35rem .38rem;
+  padding: .76rem 1.18rem .72rem;
+  background: linear-gradient(125deg,#131e23eb,#11131bee 65%,#17151df5) padding-box,
+              linear-gradient(140deg,#c6e2d859,#c0def114 49%,#dec88e34) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 14px 36px #0003, inset 0 1px #ffffff05;
+}
+.pico-bar { display: flex; align-items: center; gap: .35rem; margin-bottom: .38rem; }
+.pico-bar strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.06rem;
+  color: #fff;
+  letter-spacing: -.02em;
+}
+.pico-meter {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 17px;
+  color: var(--mint);
+}
+.pico-meter i {
+  width: 2px;
+  height: 13px;
+  border-radius: 4px;
+  background: currentColor;
+  transform: scaleY(.28);
+}
+.pico-meter i:nth-child(even) { transform: scaleY(.6); animation-delay: -.24s; }
+.pico-meter i:nth-child(3) { transform: scaleY(.84); animation-delay: -.4s; }
+.pico-meter i:last-child { animation-delay: -.34s; }
+.is-talking .pico-meter i { animation-name: pico-bars; animation-duration: .68s; animation-iteration-count: infinite; }
+@keyframes pico-bars {
+  0%,100% { transform: scaleY(.25); }
+  33% { transform: scaleY(.93); }
+  70% { transform: scaleY(.4); }
+}
+.pico svg, .pico-heading svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.pico-audio, .pico-pause, .pico-heading button, .pico-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  font-size: .765rem;
+  white-space: nowrap;
+  font-weight: 650;
+  color: var(--text-1);
+  min-height: 32px;
+  border-radius: 100px;
+  transition: color .25s, background .25s, border-color .25s;
+}
+.pico-audio {
+  margin-left: auto;
+  padding: .3rem .68rem;
+  color: var(--champagne);
+  background: #f3d6980e;
+  border: 1px solid var(--edge);
+}
+.pico-audio[aria-pressed="true"] {
+  color: var(--mint);
+  border-color: #57f8d846;
+  background: #4cf8da0c;
+}
+.pico-pause, .pico-heading button { width: 32px; flex: none; color: #bbc3d0; }
+.pico-pause { margin-right: -.55rem; }
+.pico:not(.is-paused) .pico-pause path:last-child, .is-paused .pico-pause path:first-child { display: none; }
+.pico-pause svg { stroke-width: 2.8; }
+.pico-explore {
+  margin: .23rem 0 -.19rem;
+  color: var(--mint);
+  border-radius: .25rem;
+  font-size: .81rem;
+  gap: .42rem;
+}
+.pico-explore svg { width: 13px; height: 13px; }
+.pico-explore:hover { color: white; }
+.pico-audio:hover, .pico-pause:hover, .pico-heading button:hover { background: #ffffff14; color: white; }
+.pico-caption { text-wrap: pretty; }
+.pico-caption span { transition: color .24s; }
+.pico-word { color: var(--mint); }
+.pico-notice { margin-top: .25rem; color: var(--champagne); font-size: .74rem; }
+
+html:has(.pico-dialog[open]) { overflow: hidden; }
+.pico-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(30rem, 100vw - 1.6rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: .9rem 1.6rem 1.5rem;
+  color: var(--text-1);
+  background: radial-gradient(ellipse at 45% 15%, #122a33 0%, #0d131d 47%, #0a0c12 85%);
+  border: 1px solid #a5e4eb40;
+  border-radius: 1.85rem;
+  box-shadow: 0 16px 100px #0009;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.pico-dialog::backdrop { background: #020408cf; backdrop-filter: blur(8px); }
+.pico-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 .67rem/1.5 var(--font-mono);
+  color: var(--champagne);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.pico-heading button { margin-right: -.5rem; }
+.pico-heading svg { width: 21px; height: 21px; }
+.pico-dialog .pico { display: block; }
+.pico-dialog .pico-figure {
+  width: min(100%, 40vh, 22rem);
+  margin: 0 auto 2rem;
+  cursor: grab;
+  touch-action: none;
+}
+.pico-dialog .pico-figure:active { cursor: grabbing; }
+.pico-dialog .pico-figure { --portrait-y: -5.6%; }
+.pico-dialog .pico-figure::before {
+  inset: 0 0 -1.3rem; display: flex; align-items: end; justify-content: center;
+  content: "Drag to rotate  ·  Tap to replay";
+  color: #a8b8c5;
+  font: 500 .75rem var(--font-body);
+}
+.pico-dialog .pico-still { cursor: pointer; touch-action: manipulation; }
+.pico-dialog .pico-still::before { content: "Tap to replay"; }
+.pico-dialog .pico-bubble { border: 0; border-top: 1px solid #c6ebff26; border-radius: 0; background: none; box-shadow: none; padding: 1rem 0; }
+.pico-dialog .pico-bar strong { font-size: 1.23rem; }
+.pico-dialog .pico-explore { display: none; }
+.pico-dialog .pico-caption { min-height: 3.2em; font-size: 1.025rem; }
+.pico-topics { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.pico-topics button, .pico-destination {
+  font: 600 .9rem/1.35 var(--font-body);
+  min-height: 44px;
+  background: #f4fbff06;
+  border: 1px solid #f4fbff22;
+  border-radius: .9rem;
+  padding: .6rem .36rem;
+}
+.pico-topics button[aria-pressed="true"], .pico-topics button:hover { color: var(--mint); border-color: #73ebdc66; background: #71ffc90c; }
+.pico-destination {
+  display: grid;
+  place-items: center;
+  margin-top: .85rem;
+  color: #16140d;
+  background: linear-gradient(115deg,#fff3cf,#e7bd75);
+}
+.pico-destination:hover { filter: brightness(1.08); }
+@media (max-width: 1160px) {
+  .pico { font-size: .91rem; gap: .18rem; }
+  .pico-bubble { padding: .62rem .92rem; }
+}
+@media (max-width: 1000px) {
+  .hero-grid:has(.pico-stop) { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid > .pico-stop, .hero-grid > .pico-stop + div, .hero-grid > .pico-stop ~ .hero-portrait { grid-area: auto; }
+  .hero-grid > .pico-stop { margin: -2.5rem auto -1.6rem; width: min(100%,34rem); }
+  .hero-grid > .pico-stop ~ .hero-portrait { margin-top: 0; width: 100%; }
+}
+
+@media (max-width: 510px) {
+  .hero-grid > .pico-stop { width: calc(100% + 1.9rem); margin-left: -.95rem; }
+  .pico { grid-template-columns: 33% minmax(0,1fr); font-size: .88rem; line-height: 1.42; }
+  .pico-bubble { padding: .54rem .83rem; }
+  .pico-bar { margin-bottom: .25rem; gap: .26rem; }
+  .pico-bar strong { font-size: .97rem; }
+  .pico-audio { padding: .26rem .47rem; font-size: .72rem; }
+  .pico-explore { margin-top: .07rem; font-size: .77rem; }
+  .pico-dialog { padding: .8rem 1.15rem 1.2rem; border-radius: 1.4rem; }
+  .pico-dialog .pico-figure { width: min(33vh, 92%); }
+  .pico-topics button { font-size: .84rem; }
+}
+@media (max-width: 370px) {
+  .pico { grid-template-columns: 30% minmax(0,1fr); font-size: .84rem; }
+  .pico-meter { display: none; }
+  .pico-bubble { padding: .46rem .65rem; }
+  .pico-dialog .pico-meter { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-talking .pico-meter i { animation: none; }
+}

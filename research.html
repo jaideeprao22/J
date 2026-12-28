@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Research — Dr. Jaideep Rao</title>
-<meta name="description" content="Research output by Dr. Jaideep Rao M. — two longitudinal cohort papers under peer review, two PROSPERO-registered systematic reviews, one EMBASE-indexed publication, and MD dissertation.">
+<meta name="description" content="Explore Dr. Jaideep Rao’s papers, systematic reviews, fieldwork and 19 Zenodo records covering quantum computing in cancer research and open-source software.">
 <meta name="theme-color" content="#05060a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300e0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='Syne, sans-serif' font-weight='800' font-size='62' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/zenodo.css">
+<script defer src="js/zenodo.js"></script>
+<link rel="stylesheet" href="css/pico.css">
+<script type="module" src="js/pico.js"></script>
 </head>
 <body>
 
@@ -69,7 +73,7 @@
 </div>
 
 <!-- PAGE HEAD -->
-<section class="page-header">
+<section class="page-header" data-pico="research">
   <div class="container">
     <div class="page-header-inner">
       <div>
@@ -78,10 +82,10 @@
           Papers, systematic reviews,<br>and <em>fieldwork</em>.
         </h1>
         <p class="page-lead reveal reveal-delay-2">
-          Five peer-reviewed publications. Three manuscripts under peer review.
-          Five PROSPERO-registered systematic-review protocols. Two quantum computing studies of childhood cancer. Three open-source
-          health software releases. Two patents pending. Two conference presentations. The complete record below.
+          Five peer-reviewed publications, three manuscripts under review and five PROSPERO protocols.
+          Browse the fieldwork, conference presentations and patent applications, or explore the quantum studies and software on Zenodo.
         </p>
+        <a class="zen-link" href="#zenodo">Browse 19 Zenodo records <span aria-hidden="true">↓</span></a>
       </div>
       <div class="page-meta reveal reveal-delay-3">
         ORCID
@@ -202,7 +206,7 @@
 </section>
 
 <!-- MANUSCRIPTS IN PRESS / UNDER REVIEW -->
-<section class="section" id="under-review">
+<section class="section" id="under-review" data-pico="review">
   <div class="container">
     <div class="reveal">
       <div class="section-eyebrow">Manuscripts under peer review</div>
@@ -243,101 +247,194 @@
   </div>
 </section>
 
-<!-- QUANTUM COMPUTING RESEARCH -->
-<section class="section" id="quantum">
+<!-- ZENODO · one entry per work, with result versions for studies -->
+<section class="section" id="zenodo" aria-labelledby="zenodo-title" data-pico="archive">
   <div class="container">
-    <div class="reveal">
-      <div class="section-eyebrow">Quantum computing research</div>
-      <h2 class="section-title">Childhood cancer, on <em>real</em> quantum processors.</h2>
-      <p class="section-lead">The world's first 100-qubit and 156-qubit quantum computing applications in childhood cancer research, run on real quantum processors (to our knowledge, December 2026). Pre-registered open protocols, with results archived on Zenodo.</p>
+    <div class="section-eyebrow">Open research · 19 records</div>
+    <h2 class="section-title" id="zenodo-title">The <em>Zenodo</em> collection.</h2>
+    <p class="section-lead">Fourteen quantum studies of cancer and five open-source projects. Each DOI opens the record and its version history.</p>
+    <div class="zen-controls" hidden>
+      <div class="zen-filters" role="group" aria-label="Filter Zenodo records">
+        <button type="button" data-group="all" aria-pressed="true">All <span>19</span></button>
+        <button type="button" data-group="quantum" aria-pressed="false">Quantum <span>14</span></button>
+        <button type="button" data-group="open-source" aria-pressed="false">Software <span>5</span></button>
+      </div>
+      <label class="zen-search">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" aria-label="Search Zenodo records by topic, author or DOI" placeholder="Search topic, author or DOI">
+      </label>
     </div>
-    <div class="research-list">
-      <div class="research-item reveal">
-        <div class="research-num">Q01</div>
-        <div class="research-main">
-          <div class="research-tags">
-            <span class="research-tag research-tag-published">Published record</span>
-            <span class="research-tag research-tag-type">Zenodo</span>
-            <span class="research-tag research-tag-type">100 qubits · Experiments 1–2</span>
-          </div>
-          <h3 class="research-title">Classification of childhood solid tumours and leukaemia subtypes on a 100-qubit quantum processor: pre-registered protocol and results</h3>
-          <div class="research-meta">Jaideep Rao M. <strong>Zenodo</strong>; December 2026.</div>
-          <div class="research-id">doi:<a href="https://doi.org/10.5281/zenodo.25204254" target="_blank" rel="noopener">10.5281/zenodo.25204254</a></div>
-        </div>
-        <div class="research-arrow">↗</div>
-      </div>
-      <div class="research-item reveal">
-        <div class="research-num">Q02</div>
-        <div class="research-main">
-          <div class="research-tags">
-            <span class="research-tag research-tag-published">Published record</span>
-            <span class="research-tag research-tag-type">Zenodo</span>
-            <span class="research-tag research-tag-type">156 qubits · Experiment 3</span>
-          </div>
-          <h3 class="research-title">Molecular subgroups of childhood medulloblastoma on a full 156-qubit quantum processor, with a 12-gene panel tested in 763 patients: results of a pre-registered open protocol</h3>
-          <div class="research-meta">Jaideep Rao M., Lalitha M. <strong>Zenodo</strong>; December 2026.</div>
-          <div class="research-id">doi:<a href="https://doi.org/10.5281/zenodo.25230662" target="_blank" rel="noopener">10.5281/zenodo.25230662</a></div>
-        </div>
-        <div class="research-arrow">↗</div>
-      </div>
+    <div class="zen-result" hidden>
+      <span role="status"></span>
+      <button type="button">Clear filters</button>
     </div>
-  </div>
-</section>
-
-<!-- OPEN-SOURCE SOFTWARE -->
-<section class="section" id="open-source">
-  <div class="container">
-    <div class="reveal">
-      <div class="section-eyebrow">Open-source software</div>
-      <h2 class="section-title">Free to use, under the <em>MIT</em> License.</h2>
-      <p class="section-lead">Open-source health software, each release archived on Zenodo with a DOI.</p>
+    <div class="zen-group" id="quantum">
+      <h3>Quantum computing research</h3>
+      <ol>
+        <li>
+          <span class="zen-number">Q01 <small>156 qubits</small></span>
+          <div>
+            <h4>Thyroid cancer in needle and tissue samples from 1,254 thyroid nodules</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-27">27 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25693175" target="_blank" rel="noopener">10.5281/zenodo.25693175 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q02 <small>156 qubits</small></span>
+          <div>
+            <h4>Oral cancer and saliva samples from 2,357 people across 13 countries and regions</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-27">27 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25685554" target="_blank" rel="noopener">10.5281/zenodo.25685554 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q03 <small>156 qubits</small></span>
+          <div>
+            <h4>Blood and urine markers of pancreatic cancer in six countries</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-26">26 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25660248" target="_blank" rel="noopener">10.5281/zenodo.25660248 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q04 <small>156 qubits</small></span>
+          <div>
+            <h4>Stomach cancer in blood and urine samples from China and Canada</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-26">26 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25652946" target="_blank" rel="noopener">10.5281/zenodo.25652946 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q05 <small>156 qubits</small></span>
+          <div>
+            <h4>Oral bacteria in saliva as markers of esophageal cancer</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-25">25 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25635756" target="_blank" rel="noopener">10.5281/zenodo.25635756 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q06 <small>156 qubits</small></span>
+          <div>
+            <h4>Gut bacteria and colorectal cancer across ten countries</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-25">25 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25628384" target="_blank" rel="noopener">10.5281/zenodo.25628384 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q07 <small>156 qubits</small></span>
+          <div>
+            <h4>Blood gene expression and lung cancer in people with lung nodules</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-25">25 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25622678" target="_blank" rel="noopener">10.5281/zenodo.25622678 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q08 <small>156 qubits</small></span>
+          <div>
+            <h4>Blood DNA and liver cancer in people with hepatitis B or cirrhosis</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-24">24 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25608486" target="_blank" rel="noopener">10.5281/zenodo.25608486 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q09 <small>156 qubits</small></span>
+          <div>
+            <h4>DNA methylation in cervical smears to study precancer and cancer</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-23">23 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25562970" target="_blank" rel="noopener">10.5281/zenodo.25562970 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q10 <small>156 qubits</small></span>
+          <div>
+            <h4>Predicting the response of triple-negative breast cancer to chemotherapy</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-22">22 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25533989" target="_blank" rel="noopener">10.5281/zenodo.25533989 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q11 <small>156 qubits</small></span>
+          <div>
+            <h4>Childhood neuroblastoma in a separate test group of 249 patients</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-17">17 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25336318" target="_blank" rel="noopener">10.5281/zenodo.25336318 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q12 <small>156 qubits</small></span>
+          <div>
+            <h4>A 12-gene panel for childhood neuroblastoma risk beyond MYCN</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-16">16 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25293137" target="_blank" rel="noopener">10.5281/zenodo.25293137 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q13 <small>156 qubits</small></span>
+          <div>
+            <h4>Molecular subgroups of childhood medulloblastoma in 763 patients</h4>
+            <p>Jaideep Rao M. &amp; Lalitha · <time datetime="2026-12-15">15 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25230662" target="_blank" rel="noopener">10.5281/zenodo.25230662 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">Q14 <small>100 qubits</small></span>
+          <div>
+            <h4>Classifying childhood solid tumours and leukaemia subtypes</h4>
+            <p>Jaideep Rao M. · <time datetime="2026-12-14">14 Dec 2026</time></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25204254" target="_blank" rel="noopener">10.5281/zenodo.25204254 <span aria-hidden="true">↗</span></a>
+        </li>
+      </ol>
     </div>
-    <div class="research-list">
-      <div class="research-item reveal">
-        <div class="research-num">S01</div>
-        <div class="research-main">
-          <div class="research-tags">
-            <span class="research-tag research-tag-published">Live</span>
-            <span class="research-tag research-tag-type">MIT License</span>
+    <div class="zen-group" id="open-source">
+      <h3>Open-source software</h3>
+      <ol>
+        <li>
+          <span class="zen-number">S01 <small>MIT License</small></span>
+          <div>
+            <h4><strong>CliniTally</strong> · Tracking unreported clinical trial results across Asia</h4>
+            <p>Jaideep Rao M. · <time datetime="2026-12-11">11 Dec 2026</time> · <a href="https://clinitally.jaideeprao.com" target="_blank" rel="noopener">Open CliniTally <span aria-hidden="true">↗</span></a></p>
           </div>
-          <h3 class="research-title">Infectorium — India's first all-disease infection atlas</h3>
-          <div class="research-meta">Jaideep Rao M. Outbreaks and their causes, on a live globe. <a href="https://infectorium.jaideeprao.com" target="_blank" rel="noopener">infectorium.jaideeprao.com</a></div>
-          <div class="research-id">doi:<a href="https://doi.org/10.5281/zenodo.24855381" target="_blank" rel="noopener">10.5281/zenodo.24855381</a></div>
-        </div>
-        <div class="research-arrow">↗</div>
-      </div>
-      <div class="research-item reveal">
-        <div class="research-num">S02</div>
-        <div class="research-main">
-          <div class="research-tags">
-            <span class="research-tag research-tag-published">Live</span>
-            <span class="research-tag research-tag-type">MIT License</span>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.25099724" target="_blank" rel="noopener">10.5281/zenodo.25099724 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">S02 <small>MIT License</small></span>
+          <div>
+            <h4><strong>Compensify</strong> · Checking compensation entitlements across sectors in India</h4>
+            <p>Jaideep Rao M. · <time datetime="2026-12-07">7 Dec 2026</time> · <a href="https://compensify.jaideeprao.com" target="_blank" rel="noopener">Open Compensify <span aria-hidden="true">↗</span></a></p>
           </div>
-          <h3 class="research-title">CliniTally — Asia's first live tracker of unreported clinical trial results</h3>
-          <div class="research-meta">Jaideep Rao M. Six Asian trial registries. <a href="https://clinitally.jaideeprao.com" target="_blank" rel="noopener">clinitally.jaideeprao.com</a></div>
-          <div class="research-id">doi:<a href="https://doi.org/10.5281/zenodo.25099724" target="_blank" rel="noopener">10.5281/zenodo.25099724</a></div>
-        </div>
-        <div class="research-arrow">↗</div>
-      </div>
-      <div class="research-item reveal">
-        <div class="research-num">S03</div>
-        <div class="research-main">
-          <div class="research-tags">
-            <span class="research-tag research-tag-published">Live</span>
-            <span class="research-tag research-tag-type">MIT License</span>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.24946907" target="_blank" rel="noopener">10.5281/zenodo.24946907 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">S03 <small>MIT License</small></span>
+          <div>
+            <h4><strong>Claimology</strong> · Clinical evidence for health insurance claim disputes</h4>
+            <p>Jaideep Rao M. · <time datetime="2026-12-07">7 Dec 2026</time> · <a href="https://claimology.jaideeprao.com" target="_blank" rel="noopener">Open Claimology <span aria-hidden="true">↗</span></a></p>
           </div>
-          <h3 class="research-title">Claimology — India's first open-source clinical evidence base for health-insurance claim disputes</h3>
-          <div class="research-meta">Jaideep Rao M. <a href="https://claimology.jaideeprao.com" target="_blank" rel="noopener">claimology.jaideeprao.com</a></div>
-          <div class="research-id">doi:<a href="https://doi.org/10.5281/zenodo.24946359" target="_blank" rel="noopener">10.5281/zenodo.24946359</a></div>
-        </div>
-        <div class="research-arrow">↗</div>
-      </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.24946359" target="_blank" rel="noopener">10.5281/zenodo.24946359 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">S04 <small>MIT License</small></span>
+          <div>
+            <h4><strong>HoldIndex</strong> · Comparing mutual fund transactions with a buy-and-hold strategy</h4>
+            <p>Jaideep Rao M. · <time datetime="2026-12-07">7 Dec 2026</time> · <a href="https://holdindex.jaideeprao.com" target="_blank" rel="noopener">Open HoldIndex <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.24946244" target="_blank" rel="noopener">10.5281/zenodo.24946244 <span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <span class="zen-number">S05 <small>MIT License</small></span>
+          <div>
+            <h4><strong>Infectorium</strong> · Mapping infectious disease outbreaks and their causes across India</h4>
+            <p>Jaideep Rao M. · <time datetime="2026-12-06">6 Dec 2026</time> · <a href="https://infectorium.jaideeprao.com" target="_blank" rel="noopener">Open Infectorium <span aria-hidden="true">↗</span></a></p>
+          </div>
+          <a class="zen-doi" href="https://doi.org/10.5281/zenodo.24855381" target="_blank" rel="noopener">10.5281/zenodo.24855381 <span aria-hidden="true">↗</span></a>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
 
 <!-- PATENTS -->
-<section class="section" id="patents">
+<section class="section" id="patents" data-pico="imaging">
   <div class="container">
     <div class="reveal">
       <div class="section-eyebrow">Patents</div>
@@ -370,7 +467,7 @@
 </section>
 
 <!-- REGISTERED PROTOCOLS -->
-<section class="section" id="protocols">
+<section class="section" id="protocols" data-pico="protocols">
   <div class="container">
     <div class="reveal">
       <div class="section-eyebrow">Registered protocols &amp; preprints</div>
@@ -436,7 +533,7 @@
 </section>
 
 <!-- CONFERENCE PRESENTATIONS -->
-<section class="section" id="conferences">
+<section class="section" id="conferences" data-pico="meetings">
   <div class="container">
     <div class="reveal">
       <div class="section-eyebrow">Conference presentations</div>
@@ -458,7 +555,7 @@
 </section>
 
 <!-- DISSERTATION -->
-<section class="section" id="dissertation">
+<section class="section" id="dissertation" data-pico="field">
   <div class="container">
     <div class="reveal" style="padding: 3rem; background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--r-xl); backdrop-filter: blur(20px);">
       <div class="section-eyebrow">MD dissertation</div>
@@ -509,7 +606,7 @@
 </section>
 
 <!-- CTA -->
-<section class="section">
+<section class="section" data-pico="connect">
   <div class="container">
     <div class="reveal" style="padding: 4rem 3rem; background: var(--glass-bg); border: 1px solid var(--glass-border-strong); border-radius: var(--r-xl); text-align: center; backdrop-filter: blur(20px); position: relative; overflow: hidden;">
       <div style="position:absolute;inset:0;background:radial-gradient(circle at center, rgba(124,92,255,0.18), transparent 60%);pointer-events:none;"></div>
