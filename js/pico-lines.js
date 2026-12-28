@@ -21,7 +21,7 @@ export const lines = {
   skills: ['Dr. Rao speaks English, Hindi and Telugu.'],
   connect: ['Have a study in mind? Tell Dr. Rao who it could help and where you’d like to work together.'],
   research: [
-    'Welcome to the research collection. I can take you straight to the 19 Zenodo records.',
+    'Welcome to the research collection. I can take you straight to the 17 Zenodo records.',
     'Curious about fieldwork? Look for the study of older adults in Sangareddy.'
   ],
   review: ['Does heavy screen use contribute to dry eyes? That’s one question under review.'],
@@ -57,7 +57,7 @@ export const lines = {
 
 export const topics = [
   ['Fieldwork', 'Dr. Rao’s study of nutrition in older adults involved 328 household interviews.', 'Read the field study', 'research.html#dissertation'],
-  ['Quantum research', 'From childhood tumours to thyroid nodules, the archive holds fourteen quantum studies.', 'Browse 19 Zenodo records', 'research.html#zenodo'],
+  ['Quantum research', 'From childhood tumours to thyroid nodules, the archive holds fourteen quantum studies.', 'Browse 17 Zenodo records', 'research.html#zenodo'],
   ['Health apps', 'Want to explore your screen habits, biological age or access to specialist care?', 'Explore the health apps', 'index.html#tools'],
   ['Collaborate', 'Dr. Rao is looking for research partners in prevention, digital health and ageing.', 'Contact Dr. Rao', 'contact.html']
 ];
