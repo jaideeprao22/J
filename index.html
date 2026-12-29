@@ -1171,7 +1171,7 @@ body.still .wave i{animation:none}
         <div class="breakdown"><span id="portion-a">881 blood</span><span id="portion-b">590 urine</span></div>
        </div>
      </div>
-     <div class="feature-foot"><noscript><a class="read" href="https://doi.org/10.5281/zenodo.25660248" target="_blank" rel="noopener">View on Zenodo <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></noscript><button class="read" data-article="25660248" type="button" aria-haspopup="dialog">View study <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><div><button class="circle previous" type="button" aria-label="Previous cancer study"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="circle next" type="button" aria-label="Next cancer study"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12H20m-7-7 7 7-7 7"/></svg></button></div></div>
+     <div class="feature-foot"><noscript><a class="read" href="https://doi.org/10.5281/zenodo.25660248" target="_blank" rel="noopener">View on Zenodo <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></noscript><button class="read" data-article="25660248" type="button" aria-haspopup="dialog">View study <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><div><button class="circle previous" type="button" aria-label="Previous cancer study" title="Previous study · Rotate back 72°"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="circle next" type="button" aria-label="Next cancer study" title="Next study · Rotate forward 72°"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12H20m-7-7 7 7-7 7"/></svg></button></div></div>
     </section>
     <div class="scene-base">
      <a class="scroll-note" href="#about"><span class="circle"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v17m-6-6 6 6 6-6"/></svg></span><span>Scroll to explore</span></a>
@@ -2806,7 +2806,7 @@ function circulation(){
     amount+=min(df,.12);
     while(amount>=1/90){tick(1/90);amount-=1/90;}
   }
-  function projectScene(layout,px,py,swipe,progress,sequence,inspect){
+  function projectScene(layout,px,py,swipe,progress,studyYaw,inspect){
     const {width:w,height:h,compact,wide,standing,flat}=layout;
     const v=optics,zoom=step(.12,.53,progress),recede=step(.43,.95,progress);
     const settle=inspect?1:step(.0,.58,progress);
@@ -2842,7 +2842,7 @@ function circulation(){
     }
     const pose=cellPose(time);
     axes[0]=pose[0]+center.a+v.ay*.41+swipe.y+zoom*.37;
-    axes[1]=pose[1]+center.b+v.ax*.51+swipe.x+zoom*.32+sin(progress*PI)*.68+sequence*.08;
+    axes[1]=pose[1]+center.b+v.ax*.51+swipe.x+zoom*.32+sin(progress*PI)*.68+studyYaw;
     axes[2]=pose[2]+center.c+progress*.46;
     screen(center,true);
     for(const c of cells)screen(c,false);
@@ -3258,6 +3258,19 @@ const layout={width:0,height:0,wide:true,standing:false,compact:false,flat:false
 let grab,graphic,active=false,queued=0,last=0,pauseMotion=reduced.matches,showScale=true,viewport=true,slide=0;
 let force=true,target=0,low=false,slow=0,stalls=0,softwareOnly=false,hitOrigin,tracking=false,skipClick=false;
 const controls=all('.mast,.intro-links,.feature,.scene-base',base),intro=$('.intro',base),toolbar=$('.scene-base',base);
+// Count turns independently of the study index so wraparound keeps its direction.
+const studyStep=tau/5;
+let studyTurns=0,studyYaw=0,studyFrom=0,studyTime=1;
+function turnStudy(delta){
+  studyFrom=studyYaw;
+  studyTurns+=delta;
+  studyTime=0;
+  if(pauseMotion||reduced.matches)finishStudyTurn();
+}
+function finishStudyTurn(){
+  studyTime=1;
+  studyYaw=studyTurns*studyStep;
+}
 function measure(){
   const w=area.clientWidth,h=area.clientHeight;
   const inspect=zoomDialog.open;
@@ -3273,7 +3286,7 @@ function measure(){
     layout.mobileRadius=clamp((end-start)/2.54,55,min(w*.31,.18*h));
   }
   if(!graphic&&w&&h){
-    const cell=flow.projectScene(layout,0,0,drag,0,slide,inspect).find(o=>o.id===-1);
+    const cell=flow.projectScene(layout,0,0,drag,0,studyYaw,inspect).find(o=>o.id===-1);
     Object.assign($('.still-cell',area).style,{top:cell.y+'px',left:cell.x+'px',width:(2*cell.r/.948)+'px'});
     setTarget(cell);
   }
@@ -3281,7 +3294,7 @@ function measure(){
 function paint(){
   const {width:w,height:h,progress:p,inspect}=layout;
   if(!w||!h||!graphic)return;
-  const scene=flow.projectScene(layout,tilt.x,tilt.y,drag,inspect?0:p,slide,inspect);
+  const scene=flow.projectScene(layout,tilt.x,tilt.y,drag,inspect?0:p,studyYaw,inspect);
   let cell;
   try{cell=graphic.render(scene,layout);}
   catch(err){
@@ -3332,6 +3345,11 @@ function motion(now){
     if(slow>=6){low=true;measure();}
   }
   last=now;
+  if(studyTime<1){
+    studyTime=min(1,studyTime+dt/.68);
+    studyYaw=mix(studyFrom,studyTurns*studyStep,curve(studyTime));
+    if(studyTime===1)finishStudyTurn();
+  }
   if(!pauseMotion&&!grab)flow.advance(dt);
   if(changing || force){
     const amount=pauseMotion||reduced.matches?1:1-exp(-max(dt,.012)*12);
@@ -3343,7 +3361,7 @@ function motion(now){
   tilt.x=mix(tilt.x,pointer.x,f);tilt.y=mix(tilt.y,pointer.y,f);
   paint();
   force=false;
-  if(!pauseMotion&&!grab || abs(layout.progress-target)>.00045 || follow)request();
+  if(studyTime<1 || !pauseMotion&&!grab || abs(layout.progress-target)>.00045 || follow)request();
 }
 function request(dirty=false){
   if(dirty)force=true;
@@ -3374,6 +3392,7 @@ function resize(){
 }
 function setMotion(quiet){
   pauseMotion=quiet;
+  if(quiet)finishStudyTurn();
   if(quiet)pointer.x=pointer.y=0;
   document.body.classList.toggle('still',quiet);
   for(const el of all('.pause')){
@@ -3528,6 +3547,7 @@ if(portrait){
 const spotlight=[["25660248","Pancreatic cancer","Blood and urine biomarkers",881,"blood",590,"urine"],["25622678","Lung cancer","Gene activity in blood",378,"training",120,"test"],["25608486","Liver cancer","DNA markers in blood",208,"training",223,"test"],["25652946","Stomach cancer","Blood and urine biomarkers",521,"blood",123,"urine"],["25628384","Colorectal cancer","Gut bacteria in stool",1061,"training",400,"test"],["25635756","Oesophageal cancer","Oral bacteria in saliva",291,"training",369,"test"],["25533989","Breast cancer","Chemotherapy response",241,"training",241,"test"],["25562970","Cervical cancer","DNA in cervical smears",120,"training",121,"test"],["25685554","Oral cancer","Saliva and oral rinses",809,"cancer",1548,"others"],["25693175","Thyroid cancer","Needle and tissue samples",587,"malignant",667,"benign","nodules"]];
 const countText=n=>n.toLocaleString('en-US');
 function feature(i){
+  if(i!==slide)turnStudy(i-slide);
   slide=(i+spotlight.length)%spotlight.length;
   const [doi,title,what,v1,k1,v2,k2]=spotlight[slide],sum=v1+v2;
   $('#feature-title').textContent=title;
