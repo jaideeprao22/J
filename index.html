@@ -650,6 +650,26 @@ details[open]>summary svg{transform:rotate(45deg)}
  .contact .display{font-size:54px}
 }
 
+.mit{background:linear-gradient(125deg,#faf1ec,#f5e6e5);padding-block:clamp(52px,6vw,96px)}
+.mit .display{font-size:clamp(38px,5.1vw,78px)}
+.mit-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin:clamp(30px,4vw,62px) 0 36px}
+.mit-tools a{border-top:1px solid #ba9294;padding-top:24px}
+.mit-area,.mit-tools h3,.mit-records{display:flex;align-items:center;gap:12px}
+.mit-area,.mit-records{font-size:14px;font-weight:560;color:var(--berry)}
+.mit-area svg{color:var(--red)}
+.mit-tools h3{font:400 clamp(32px,3.1vw,52px)/1.14 var(--display);letter-spacing:-.04em;margin:24px 0 10px}
+.mit-tools h3 svg{width:.56em;color:var(--red)}
+.mit-tools p{color:#564448;max-width:36ch;line-height:1.55}
+.mit-tools a:is(:hover,:focus-visible) h3,.mit-records:hover{color:var(--red)}
+.mit-records{width:fit-content;min-height:44px;border-bottom:1px solid currentColor}
+@media(max-width:800px){
+ .mit-tools{grid-template-columns:1fr;gap:24px;margin-bottom:22px}
+ .mit-tools a{padding-top:18px}
+ .mit-tools h3{margin:12px 0 6px}
+ .mit-tools p{max-width:55ch;font-size:15px}
+ .mit-area svg{width:29px;height:29px}
+}
+
 dialog{max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain;margin:auto}
 dialog::backdrop{background:#1a071199;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
 body:has(dialog[open]){overflow:hidden}
@@ -1155,7 +1175,7 @@ body.still .wave i{animation:none}
       <p class="eyebrow"><i></i>Physician &amp; researcher</p>
       <h1><span>Medicine at</span> <em>every scale.</em></h1>
       <p class="deck">I’m <button type="button" disabled data-orbit="name" title="Explore Blood in orbit" aria-haspopup="dialog" aria-label="Dr. Jaideep Rao · Explore Blood in orbit">Dr. Jaideep Rao</button>, a community physician. I use <button type="button" disabled data-orbit="quantum" title="Explore Blood in orbit" aria-haspopup="dialog" aria-label="quantum · Explore Blood in orbit">quantum</button> computing to study cancer and build digital tools for preventive care.</p>
-      <div class="intro-links"><a class="cta" href="#research">Explore research <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M6 19h13V6"/></svg></a><a class="plain" href="#about">About me <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12H20m-7-7 7 7-7 7"/></svg></a></div>
+      <div class="intro-links"><a class="cta" href="#research">Explore research <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M6 19h13V6"/></svg></a><a class="plain" href="#software">MIT software <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M6 19h13V6"/></svg></a></div>
     </div>
     <section class="feature" aria-label="Featured cancer studies" aria-roledescription="carousel">
      <div class="feature-head"><span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2 9V3h6M16 3h6v6m0 6v6h-6M8 21H2v-6M1 12h6l2-4 4 8 2-4h8"/></svg>Study focus</span><span class="count"><b id="feature-count">01</b> / 10</span></div>
@@ -1188,6 +1208,30 @@ body.still .wave i{animation:none}
     <a href="#research" data-filter="blood">Four studies of blood markers <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M6 19h13V6"/></svg></a>
    </div>
   </div>
+ </div>
+</section>
+<section class="page-section mit" id="software" aria-labelledby="software-title">
+ <div class="block">
+  <p class="eyebrow"><i></i>MIT licence</p>
+  <h2 class="display" id="software-title">Open-source <em>software.</em></h2>
+  <div class="mit-tools">
+   <a href="https://clinitally.jaideeprao.com" target="_blank" rel="noopener">
+    <div class="mit-area"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="7" y="6" width="25" height="33" rx="4"/><path d="M13 14h13M13 21h5M13 28h4M36 35l7 7"/><circle cx="30" cy="29" r="9"/></svg>Clinical trials</div>
+    <h3>CliniTally <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+    <p>Find publications linked to registered trials by matching trial IDs in research papers.</p>
+   </a>
+   <a href="https://claimology.jaideeprao.com/" target="_blank" rel="noopener">
+    <div class="mit-area"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M24 4 41 11v10Q41 35 24 44Q7 35 7 21V11ZM16 23l6 6 11-12"/></svg>Health insurance</div>
+    <h3>Claimology <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+    <p>Prepare an appeal for a rejected or underpaid health insurance claim in India.</p>
+   </a>
+   <a href="https://infectorium.jaideeprao.com" target="_blank" rel="noopener">
+    <div class="mit-area"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="24" r="19"/><ellipse cx="24" cy="24" rx="9" ry="19"/><path d="M6 19h35M6 30h35"/><circle cx="32" cy="19" r="4" fill="currentColor"/></svg>Disease surveillance</div>
+    <h3>Infectorium <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+    <p>Explore outbreaks across India on a map and read the original report for each event.</p>
+   </a>
+  </div>
+  <a class="plain mit-records" href="#open-source">View all three on Zenodo <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5 5 14 14M6 19h13V6"/></svg></a>
  </div>
 </section>
 <section class="page-section about" id="about" aria-labelledby="about-title">
@@ -1415,9 +1459,6 @@ body.still .wave i{animation:none}
     <a href="https://fap.clinoble.com" target="_blank" rel="noopener"><span>FAP Logbook</span><span>Medical education</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <a href="https://aarogyam365.com" target="_blank" rel="noopener"><span>Aarogyam365</span><span>Family health</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <a href="https://tjhs.in" target="_blank" rel="noopener"><span>TJHS</span><span>Open publishing</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    <a href="https://clinitally.jaideeprao.com" target="_blank" rel="noopener"><span>CliniTally</span><span>Clinical trial reporting</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    <a href="https://infectorium.jaideeprao.com" target="_blank" rel="noopener"><span>Infectorium</span><span>Disease outbreak map</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-    <a href="https://claimology.jaideeprao.com/" target="_blank" rel="noopener"><span>Claimology</span><span>Health insurance appeals</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
    </div>
   </details>
  </div>
