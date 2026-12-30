@@ -1,15 +1,4 @@
-/* ============================================================
-   CONTACT FORM — powered by Resend via Cloudflare Worker
-   ============================================================
-   STEP 1: Deploy cloudflare-worker.js to Cloudflare Workers
-           and set RESEND_API_KEY env variable there.
-   STEP 2: Paste your Worker URL below (no trailing slash).
-   ============================================================ */
-
-const WORKER_URL = 'PASTE_YOUR_WORKER_URL_HERE';
-// Example: 'https://contact-form.jaideeprao22.workers.dev'
-
-/* ─────────────────────────────────────────────────────────── */
+const WORKER_URL = 'https://contact-form.jaideeprao22.workers.dev';
 
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contact-form');
@@ -25,14 +14,6 @@ async function handleSubmit(e) {
   /* Honeypot */
   const trap = form.querySelector('[name="botcheck"]');
   if (trap && trap.value) { form.reset(); return; }
-
-  /* Config check */
-  if (!WORKER_URL || WORKER_URL.startsWith('PASTE_')) {
-    showStatus(status, 'error',
-      'Contact form not yet connected. Paste your Cloudflare Worker URL in <code>js/contact.js</code>.'
-    );
-    return;
-  }
 
   const name    = form.elements['name'].value.trim();
   const email   = form.elements['email'].value.trim();

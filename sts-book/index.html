@@ -6,95 +6,14 @@
 <title>Companion Kit — Reader Access | The Textbook of STS Research</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="Reader access to the companion kit for The Textbook of STS Research for Medical &amp; Dental Students.">
-<meta name="theme-color" content="#05060a">
+<meta name="theme-color" content="#fcfaf7">
 <link rel="canonical" href="https://jaideeprao.com/sts-book">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2300e0ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-family='Syne, sans-serif' font-weight='800' font-size='62' fill='white'%3EJ%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/css/style.css">
 
-<style>
-/* ───────── READER ACCESS GATE ───────── */
-.gate-wrap { min-height: 100vh; display: grid; place-items: center; padding: 7rem 0 4rem; }
-.gate {
-  max-width: 620px; width: 100%;
-  padding: 3rem 3.2rem;
-  background: var(--glass-bg); border: 1px solid var(--glass-border-strong);
-  border-radius: var(--r-xl); backdrop-filter: blur(24px);
-  box-shadow: 0 40px 90px rgba(0,0,0,0.55), 0 0 80px rgba(124,92,255,0.10);
-  position: relative; overflow: hidden;
-}
-.gate::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
-  background: linear-gradient(90deg, #7c5cff, #00e0ff, #ff2e9a); }
-@media (max-width: 620px) { .gate { padding: 2.2rem 1.6rem; } }
 
-.gate-lock {
-  width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center;
-  background: rgba(124,92,255,0.13); border: 1px solid rgba(124,92,255,0.3);
-  color: var(--violet-bright); margin-bottom: 1.4rem;
-}
-.gate h1 {
-  font-family: var(--font-display); font-weight: 800;
-  font-size: clamp(1.6rem, 3.4vw, 2.15rem); line-height: 1.1;
-  letter-spacing: -0.025em; color: var(--text-0); margin: 0 0 0.7rem;
-}
-.gate h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400;
-  background: var(--grad-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.gate-sub { color: var(--text-2); font-size: 0.97rem; line-height: 1.7; margin-bottom: 2rem; }
 
-.gate-q {
-  padding: 1.3rem 1.5rem; margin-bottom: 1.3rem;
-  background: rgba(0,224,255,0.05); border: 1px solid rgba(0,224,255,0.2);
-  border-radius: var(--r-md);
-}
-.gate-q-label { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.17em;
-  text-transform: uppercase; color: var(--cyan); margin-bottom: 0.55rem; }
-.gate-q p { margin: 0; color: var(--text-1); font-size: 1rem; line-height: 1.6; font-weight: 500; }
-
-.gate-field { margin-bottom: 1.1rem; }
-.gate-field label { display:block; font-family: var(--font-mono); font-size: 0.68rem;
-  letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.55rem; }
-.gate-field input {
-  width: 100%; padding: 1rem 1.2rem; font-size: 1.05rem;
-  font-family: var(--font-body); color: var(--text-0);
-  background: rgba(255,255,255,0.035); border: 1px solid var(--glass-border);
-  border-radius: var(--r-md); outline: none; transition: border-color .3s, background .3s;
-}
-.gate-field input:focus { border-color: var(--violet); background: rgba(124,92,255,0.06); }
-.gate-field input::placeholder { color: var(--text-3); opacity: .6; }
-
-.gate-btn {
-  width: 100%; padding: 1rem 1.4rem; border: none; cursor: pointer;
-  border-radius: var(--r-full); font-family: var(--font-display);
-  font-weight: 600; font-size: 1rem; color: #fff;
-  background: var(--grad-primary);
-  box-shadow: 0 10px 30px rgba(124,92,255,0.28);
-  transition: transform .2s, box-shadow .2s;
-}
-.gate-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(124,92,255,0.38); }
-.gate-btn:disabled { opacity: .6; cursor: wait; transform: none; }
-
-.gate-msg { margin-top: 1.1rem; font-size: 0.9rem; line-height: 1.6; display: none; }
-.gate-msg.err { display:block; color: #ff7a8a; }
-.gate-msg.ok  { display:block; color: var(--emerald); }
-
-.gate-hint { margin-top: 1.8rem; padding-top: 1.5rem;
-  border-top: 1px solid rgba(255,255,255,0.07);
-  color: var(--text-3); font-size: 0.87rem; line-height: 1.7; }
-.gate-hint a { color: var(--cyan); }
-.gate-foot { text-align: center; margin-top: 2rem; font-family: var(--font-mono);
-  font-size: 0.72rem; letter-spacing: 0.1em; color: var(--text-3); }
-.gate-foot a { color: var(--text-3); }
-</style>
+<link rel="stylesheet" href="../css/apps.css?v=3">
 </head>
-<body>
-
-<div class="bg-canvas"></div>
-<div class="bg-grid"></div>
-<div class="bg-noise"></div>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
-
-<div class="gate-wrap">
+<body class="reader"><a class="identity" href="../index.html">Dr. Jaideep Rao</a><div class="gate-wrap">
   <div class="container" style="display:grid;place-items:center;">
     <div class="gate">
 
@@ -131,7 +50,7 @@
       <div class="gate-hint">
         <strong style="color:var(--text-2);">Don't have the book yet?</strong>
         The companion kit ships with it —
-        <a href="AMAZON_LINK_HERE" target="_blank" rel="noopener">get it on Kindle</a>.
+        get it on Kindle.
         Answer not working? Check for stray spaces, then write to
         <a href="/contact.html">the contact form</a> with your order number.
       </div>
