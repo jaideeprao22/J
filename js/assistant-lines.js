@@ -23,9 +23,9 @@ export const clips = {
     mouth: '0797037689998742363128635632066443200047539999301577754776475200154147751048730014993229972047454343211000'
   },
   studies: {
-    text: 'From childhood tumours to thyroid nodules, you’ll find fourteen quantum studies here.',
-    starts: [0, 16, 66, 118, 131, 171, 232, 250, 286, 337, 376, 417],
-    mouth: '0663389993563026767654101421899886678965765210057621688651139712466412885354229775335531000'
+    text: 'The 16 quantum studies cover cancer, diabetes, kidney disease and cyberchondria.',
+    starts: [0, 19, 66, 102, 147, 169, 257, 333, 368, 426, 444],
+    mouth: '0049798364899739956655275466605857345995669750000000599848964588774038938847657778772078678699592469855654300000'
   },
   apps: {
     text: 'Curious about your screen habits, your biological age, or access to care?',
@@ -103,9 +103,9 @@ export const clips = {
     mouth: '0276532279677666988642000001399949940575998876310388892035435761016664899997556368601355761014332211000'
   },
   research: {
-    text: 'Welcome to the research collection. I can take you straight to the 17 Zenodo records.',
-    starts: [0, 46, 59, 68, 117, 187, 202, 218, 244, 266, 311, 327, 338, 430, 481],
-    mouth: '059982887328684774479520046311232100004972863794147763342699641047684596873378876653103479899998666402321022000'
+    text: 'Welcome to the research collection. You can explore 19 Zenodo records here.',
+    starts: [0, 56, 65, 76, 123, 210, 221, 232, 276, 336, 393, 439],
+    mouth: '22269963998686957876775423656256432100000079389574189898899882468886597888667755842676465765431000'
   },
   research2: {
     text: 'Curious about fieldwork? Look for the study of older adults in Sangareddy.',
@@ -255,7 +255,7 @@ export const followUps = {
 
 export const topics = [
   ['Fieldwork', 'fieldwork', 'Read the field study', 'research.html#dissertation'],
-  ['Quantum research', 'archive2', 'Browse 19 Zenodo records', 'research.html#zenodo'],
+  ['Quantum research', 'studies', 'Browse 19 Zenodo records', 'research.html#zenodo'],
   ['Health apps', 'apps', 'Explore the health apps', 'index.html#tools'],
   ['Collaborate', 'collaborate', 'Contact Dr. Rao', 'contact.html']
 ];

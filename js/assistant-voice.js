@@ -65,7 +65,9 @@ export function narrate(key, clip, audible, events) {
   } else {
     try {
       media = player ??= new Audio();
-      const url = new URL('../audio/assistant/' + key + '.mp3', import.meta.url).href;
+      const clip = new URL('../audio/assistant/' + key + '.mp3', import.meta.url);
+      if (key === 'research' || key === 'studies') clip.search = new URL(import.meta.url).search;
+      const url = clip.href;
       if (media.src !== url) media.src = url;
       else media.currentTime = 0;
       media.onplaying = () => {
