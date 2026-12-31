@@ -1,5 +1,5 @@
-import { clips, followUps, topics } from './assistant-lines.js?v=19-16-uk';
-import { narrate } from './assistant-voice.js?v=19-16-uk';
+import { clips, followUps, topics } from './assistant-lines.js?v=gb-tour-2';
+import { narrate } from './assistant-voice.js?v=gb-tour-2';
 import { animateAssistant } from './assistant-motion.js';
 
 const guide = document.createElement('aside');
