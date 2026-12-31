@@ -255,7 +255,7 @@ export const followUps = {
 
 export const topics = [
   ['Fieldwork', 'fieldwork', 'Read the field study', 'research.html#dissertation'],
-  ['Quantum research', 'studies', 'Browse 17 Zenodo records', 'research.html#zenodo'],
+  ['Quantum research', 'archive2', 'Browse 19 Zenodo records', 'research.html#zenodo'],
   ['Health apps', 'apps', 'Explore the health apps', 'index.html#tools'],
   ['Collaborate', 'collaborate', 'Contact Dr. Rao', 'contact.html']
 ];
