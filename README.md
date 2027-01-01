@@ -22,6 +22,7 @@ Open [the local homepage](http://127.0.0.1:8000/). No build step is required. Us
 | pause.html, decades.html, orthobiosis.html and televaidyam.html | App guides |
 | contact.html, js/contact.js and worker.js | Contact form, client validation and delivery |
 | js/assistant*.js and audio/assistant/ | Homepage topic library, captions and recorded audio |
+| js/visits.js | Visit counter. Every new page must load it before `</body>` |
 | css/, fonts/ and images/ | Shared styles, local typefaces, licences and images |
 
 ## Updating the research collection
