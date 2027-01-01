@@ -28,7 +28,7 @@ Open [the local homepage](http://127.0.0.1:8000/). No build step is required. Us
 
 1. Check the results DOI, authors, publication date and protocol on Zenodo. Keep the protocol and results together in one entry.
 2. Update the record list and detail data in both index.html. Add the corresponding entry in research.html. Check the totals, search terms, filter labels and links across both pages.
-3. Review the research and studies entries in js/assistant-lines.js. When the spoken totals change, update research.mp3 and studies.mp3 alongside the captions, word start times and mouth animation. The homepage tour uses a separate recording and inline timing data.
+3. Review the research and studies entries in js/assistant-lines.js. The recordings leave out record totals, so new entries do not need new audio. If you change the wording, update the clip alongside its caption, word start times and mouth animation. The homepage tour uses a separate recording and inline timing data.
 4. Refresh the library import and clip version in index.html. The legacy assistant.html link redirects to the homepage guide.
 
 ## Release checks
